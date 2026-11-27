@@ -27,24 +27,25 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val acciones = arrayOf<View>(
+            binding.btnIniciarSesion,
+            binding.btnGoogleSignIn,
+            binding.tvRecuperarPassword,
+            binding.tvIrARegistro
+        )
+
         binding.btnIniciarSesion.setOnClickListener {
             if (validarFormulario()) {
-                val email = binding.etEmail.text?.toString()?.trim().orEmpty()
-                Toast.makeText(
-                    requireContext(),
-                    "Sesión iniciada con éxito para $email",
-                    Toast.LENGTH_SHORT
-                ).show()
+                simularEnvio(binding.btnIniciarSesion, *acciones) {
+                    Toast.makeText(requireContext(), R.string.login_simulado, Toast.LENGTH_SHORT).show()
+                }
             }
         }
 
         binding.btnGoogleSignIn.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Iniciando autenticación con Google...",
-                Toast.LENGTH_SHORT
-            ).show()
-            // Aquí se conecta con Credential Manager / Firebase Google Sign-In
+            simularEnvio(binding.btnGoogleSignIn, *acciones) {
+                Toast.makeText(requireContext(), R.string.google_simulado, Toast.LENGTH_SHORT).show()
+            }
         }
 
         binding.tvRecuperarPassword.setOnClickListener {
@@ -59,7 +60,7 @@ class LoginFragment : Fragment() {
     private fun validarFormulario(): Boolean {
         var esValido = true
         val email = binding.etEmail.text?.toString()?.trim().orEmpty()
-        val password = binding.etPassword.text?.toString()?.trim().orEmpty()
+        val password = binding.etPassword.text?.toString().orEmpty()
 
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.tilEmail.error = getString(R.string.error_email_requerido)

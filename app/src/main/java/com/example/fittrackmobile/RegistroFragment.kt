@@ -27,29 +27,32 @@ class RegistroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val acciones = arrayOf<View>(binding.btnRegistrar, binding.btnGoogleSignUp, binding.tvIrALogin)
+
         binding.btnRegistrar.setOnClickListener {
             if (validarFormulario()) {
-                val nombre = binding.etNombre.text?.toString()?.trim().orEmpty()
-                Toast.makeText(
-                    requireContext(),
-                    "Registro exitoso para $nombre",
-                    Toast.LENGTH_SHORT
-                ).show()
-                findNavController().navigate(R.id.action_registroFragment_to_loginFragment)
+                simularEnvio(binding.btnRegistrar, *acciones) {
+                    Toast.makeText(requireContext(), R.string.registro_simulado, Toast.LENGTH_SHORT).show()
+                    volverAlLogin()
+                }
             }
         }
 
         binding.btnGoogleSignUp.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Iniciando registro con Google...",
-                Toast.LENGTH_SHORT
-            ).show()
-            // Aquí se conecta con Credential Manager / Firebase Google Sign-In
+            simularEnvio(binding.btnGoogleSignUp, *acciones) {
+                Toast.makeText(requireContext(), R.string.google_simulado, Toast.LENGTH_SHORT).show()
+            }
         }
 
         binding.tvIrALogin.setOnClickListener {
-            findNavController().navigate(R.id.action_registroFragment_to_loginFragment)
+            volverAlLogin()
+        }
+    }
+
+    private fun volverAlLogin() {
+        val navController = findNavController()
+        if (!navController.popBackStack(R.id.loginFragment, false)) {
+            navController.navigate(R.id.action_registroFragment_to_loginFragment)
         }
     }
 
@@ -58,8 +61,8 @@ class RegistroFragment : Fragment() {
 
         val nombre = binding.etNombre.text?.toString()?.trim().orEmpty()
         val email = binding.etEmail.text?.toString()?.trim().orEmpty()
-        val password = binding.etPassword.text?.toString()?.trim().orEmpty()
-        val confirmPassword = binding.etConfirmarPassword.text?.toString()?.trim().orEmpty()
+        val password = binding.etPassword.text?.toString().orEmpty()
+        val confirmPassword = binding.etConfirmarPassword.text?.toString().orEmpty()
 
         if (nombre.isEmpty()) {
             binding.tilNombre.error = getString(R.string.error_nombre_requerido)

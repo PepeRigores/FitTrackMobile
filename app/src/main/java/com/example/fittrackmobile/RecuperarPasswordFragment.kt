@@ -29,17 +29,22 @@ class RecuperarPasswordFragment : Fragment() {
 
         binding.btnEnviar.setOnClickListener {
             if (validarFormulario()) {
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.instrucciones_enviadas),
-                    Toast.LENGTH_LONG
-                ).show()
-                findNavController().navigate(R.id.action_recuperarPasswordFragment_to_loginFragment)
+                simularEnvio(binding.btnEnviar, binding.btnVolverLogin) {
+                    Toast.makeText(requireContext(), R.string.recuperacion_simulada, Toast.LENGTH_LONG).show()
+                    volverAlLogin()
+                }
             }
         }
 
         binding.btnVolverLogin.setOnClickListener {
-            findNavController().navigate(R.id.action_recuperarPasswordFragment_to_loginFragment)
+            volverAlLogin()
+        }
+    }
+
+    private fun volverAlLogin() {
+        val navController = findNavController()
+        if (!navController.popBackStack(R.id.loginFragment, false)) {
+            navController.navigate(R.id.action_recuperarPasswordFragment_to_loginFragment)
         }
     }
 

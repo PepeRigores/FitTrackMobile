@@ -2,11 +2,16 @@
     <string name="app_name">FitTrackMobile</string>
 
     <!-- Splash Screen -->
+    <string name="splash_title">Fitness Tracker</string>
     <string name="splash_slogan">Registra tu progreso con Fitness Tracker</string>
     <string name="btn_iniciar_sesion">Iniciar Sesión</string>
     <string name="btn_crear_cuenta">Crear Cuenta</string>
 
     <!-- Shared Auth -->
+    <string name="envio_en_curso">Procesando…</string>
+    <string name="login_simulado">Inicio de sesión simulado completado.</string>
+    <string name="registro_simulado">Registro simulado completado. No se ha creado ninguna cuenta.</string>
+    <string name="google_simulado">Autenticación con Google simulada. No se ha iniciado sesión.</string>
     <string name="btn_continuar_google">Continuar con Google</string>
     <string name="divider_or">O CONTINÚA CON</string>
 
@@ -37,5 +42,5 @@
     <string name="recuperar_subtitle">Ingresa tu correo electrónico registrado y te enviaremos las instrucciones para restablecer tu contraseña.</string>
     <string name="btn_enviar_instrucciones">Enviar Instrucciones</string>
     <string name="volver_login">Volver al inicio de sesión</string>
-    <string name="instrucciones_enviadas">Se han enviado las instrucciones de recuperación a tu correo.</string>
+    <string name="recuperacion_simulada">Recuperación simulada. No se ha enviado ningún correo.</string>
 </resources>
