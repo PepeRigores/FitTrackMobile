@@ -7,20 +7,24 @@
 
     <fragment
         android:id="@+id/splashFragment"
-        android:name="com.example.fittrackmobile.SplashFragment"
+        android:name="com.example.fittrackmobile.fragments.SplashFragment"
         android:label="SplashFragment"
         tools:layout="@layout/fragment_splash">
         <action
             android:id="@+id/action_splashFragment_to_loginFragment"
-            app:destination="@id/loginFragment" />
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_splashFragment_to_registroFragment"
-            app:destination="@id/registroFragment" />
+            app:destination="@id/registroFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.fittrackmobile.LoginFragment"
+        android:name="com.example.fittrackmobile.fragments.LoginFragment"
         android:label="LoginFragment"
         tools:layout="@layout/fragment_login">
         <action
@@ -29,11 +33,16 @@
         <action
             android:id="@+id/action_loginFragment_to_recuperarPasswordFragment"
             app:destination="@id/recuperarPasswordFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/registroFragment"
-        android:name="com.example.fittrackmobile.RegistroFragment"
+        android:name="com.example.fittrackmobile.fragments.RegistroFragment"
         android:label="RegistroFragment"
         tools:layout="@layout/fragment_registro">
         <action
@@ -43,12 +52,18 @@
 
     <fragment
         android:id="@+id/recuperarPasswordFragment"
-        android:name="com.example.fittrackmobile.RecuperarPasswordFragment"
+        android:name="com.example.fittrackmobile.fragments.RecuperarPasswordFragment"
         android:label="RecuperarPasswordFragment"
         tools:layout="@layout/fragment_recuperar_password">
         <action
             android:id="@+id/action_recuperarPasswordFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.fittrackmobile.fragments.HomeFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/fragment_home" />
 
 </navigation>

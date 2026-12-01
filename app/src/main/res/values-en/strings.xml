@@ -44,4 +44,7 @@
     <string name="btn_enviar_instrucciones">Send Instructions</string>
     <string name="volver_login">Back to log in</string>
     <string name="recuperacion_simulada">Simulated password reset. No email was sent.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">Home</string>
 </resources>

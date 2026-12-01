@@ -43,4 +43,7 @@
     <string name="btn_enviar_instrucciones">Enviar Instrucciones</string>
     <string name="volver_login">Volver al inicio de sesión</string>
     <string name="recuperacion_simulada">Recuperación simulada. No se ha enviado ningún correo.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">Home</string>
 </resources>
