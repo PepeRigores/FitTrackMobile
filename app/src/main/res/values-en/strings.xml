@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitTrackMobile</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_title">Fitness Tracker</string>
+    <string name="splash_slogan">Track your progress with Fitness Tracker</string>
+    <string name="btn_iniciar_sesion">Log In</string>
+    <string name="btn_crear_cuenta">Create Account</string>
+
+    <!-- Shared Auth -->
+    <string name="envio_en_curso">Processing…</string>
+    <string name="login_simulado">Simulated login completed.</string>
+    <string name="registro_simulado">Simulated registration completed. No account was created.</string>
+    <string name="google_simulado">Simulated Google authentication. You have not logged in.</string>
+    <string name="btn_continuar_google">Continue with Google</string>
+    <string name="divider_or">OR CONTINUE WITH</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Welcome back!</string>
+    <string name="login_subtitle">Enter your credentials to access your routines and progress.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="olvidaste_password">Forgot your password?</string>
+    <string name="no_tienes_cuenta">Don\'t have an account? </string>
+    <string name="registrate_aqui">Sign up</string>
+    <string name="error_email_requerido">Enter a valid email address</string>
+    <string name="error_password_requerida">Enter your password (minimum 6 characters)</string>
+
+    <!-- Registro Screen -->
+    <string name="registro_title">Create Account</string>
+    <string name="registro_subtitle">Join Fitness Tracker and start tracking your strength.</string>
+    <string name="hint_nombre">Full Name</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="btn_registrarse">Sign Up</string>
+    <string name="ya_tienes_cuenta">Already have an account? </string>
+    <string name="inicia_sesion_aqui">Log in</string>
+    <string name="error_nombre_requerido">Full name is required</string>
+    <string name="error_passwords_no_coinciden">Passwords do not match</string>
+
+    <!-- Recuperar Password Screen -->
+    <string name="recuperar_title">Reset Password</string>
+    <string name="recuperar_subtitle">Enter your registered email address and we will send you instructions to reset your password.</string>
+    <string name="btn_enviar_instrucciones">Send Instructions</string>
+    <string name="volver_login">Back to log in</string>
+    <string name="recuperacion_simulada">Simulated password reset. No email was sent.</string>
+</resources>
