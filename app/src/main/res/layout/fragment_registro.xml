@@ -106,8 +106,8 @@
             app:boxStrokeWidthFocused="2dp"
             app:errorEnabled="true"
             app:hintTextColor="@color/primary_electric"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="@color/text_light_secondary"
+            app:endIconMode="password_toggle"
+            app:endIconTint="@color/text_light_secondary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tilEmail">
@@ -135,8 +135,8 @@
             app:boxStrokeWidthFocused="2dp"
             app:errorEnabled="true"
             app:hintTextColor="@color/primary_electric"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="@color/text_light_secondary"
+            app:endIconMode="password_toggle"
+            app:endIconTint="@color/text_light_secondary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tilPassword">
