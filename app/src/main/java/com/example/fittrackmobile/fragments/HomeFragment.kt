@@ -8,7 +8,7 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.core.view.MenuProvider
-import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.drawerlayout.widget.DrawerLayout
@@ -36,34 +36,41 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.bottom.setupWithNavController(nav)
         val activity = requireActivity() as AppCompatActivity
         activity.setSupportActionBar(binding.toolbar)
-        activity.supportActionBar?.setTitle(R.string.app_name)
-        val toggle = ActionBarDrawerToggle(
-            activity, binding.drawer, binding.toolbar, R.string.open_menu, R.string.close_menu
-        )
-        toggle.drawerArrowDrawable.color = activity.getColor(R.color.white)
-        binding.drawer.addDrawerListener(toggle)
-        toggle.syncState()
+        activity.supportActionBar?.setDisplayShowTitleEnabled(false)
+        binding.toolbar.findViewById<View>(R.id.websiteTitle).linkToWebsite()
+        binding.navigation.getHeaderView(0).findViewById<View>(R.id.websiteTitle).linkToWebsite()
+        val drawerIcon = DrawerArrowDrawable(binding.toolbar.context).apply {
+            color = activity.getColor(R.color.white)
+            direction = DrawerArrowDrawable.ARROW_DIRECTION_END
+        }
         val closeDrawer = requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, false) {
             binding.drawer.closeDrawers()
         }
         binding.drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                drawerIcon.progress = slideOffset
+            }
+
             override fun onDrawerOpened(drawerView: View) { closeDrawer.isEnabled = true }
             override fun onDrawerClosed(drawerView: View) { closeDrawer.isEnabled = false }
         })
         binding.navigation.setNavigationItemSelectedListener { item ->
             binding.drawer.closeDrawers()
-            if (item.itemId == R.id.logout) {
-                findNavController().navigate(R.id.logoutToLogin)
-                true
-            } else {
-                item.onNavDestinationSelected(nav)
-            }
+            item.onNavDestinationSelected(nav)
+        }
+        binding.logout.setOnClickListener {
+            binding.drawer.closeDrawers()
+            findNavController().navigate(R.id.logoutToLogin)
         }
 
         activity.addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-                if (nav.currentDestination?.id != R.id.exercises) return
                 menuInflater.inflate(R.menu.toolbar, menu)
+                menu.findItem(R.id.openDrawer).icon = drawerIcon
+                val exercises = nav.currentDestination?.id == R.id.exercises
+                menu.findItem(R.id.search).isVisible = exercises
+                menu.findItem(R.id.sort).isVisible = exercises
+                if (!exercises) return
                 val item = menu.findItem(R.id.search)
                 val search = item.actionView as SearchView
                 search.queryHint = getString(R.string.search)
@@ -88,6 +95,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
 
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                if (menuItem.itemId == R.id.openDrawer) {
+                    binding.drawer.openDrawer(binding.drawerPanel)
+                    return true
+                }
                 if (menuItem.itemId != R.id.sort) return false
                 model.toggleOrder()
                 menuItem.setTitle(sortTitle())

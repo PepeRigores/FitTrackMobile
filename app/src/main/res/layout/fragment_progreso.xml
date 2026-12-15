@@ -8,17 +8,26 @@
         android:orientation="vertical"
         android:padding="16dp">
         <TextView
+            style="@style/PageTitle"
+            android:text="@string/progress"/>
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/preview"
             android:textSize="14sp"
-            android:textColor="@color/text_light_secondary"
+            android:textColor="@color/heading"
             android:paddingVertical="4dp"/>
+        <LinearLayout
+            android:id="@+id/stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="12dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="3dp"
+            android:layout_marginTop="20dp"
             app:cardBackgroundColor="@color/surface_dark"
             app:strokeColor="@color/surface_border">
             <LinearLayout
@@ -29,29 +38,24 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/week"
-                    android:textSize="22sp"
-                    android:textColor="@color/accent_cyan"
-                    android:paddingVertical="4dp"/>
-                <TextView
+                    android:text="@string/recent_workouts"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"/>
+                <LinearLayout
+                    android:id="@+id/chart"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/weekly"
-                    android:textSize="16sp"
-                    android:textColor="@color/text_light_primary"
-                    android:paddingVertical="4dp"/>
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:progress="75"
-                    android:layout_marginTop="12dp"/>
+                    android:layout_height="150dp"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="12dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="3dp"
+            android:layout_marginTop="20dp"
             app:cardBackgroundColor="@color/surface_dark"
             app:strokeColor="@color/surface_border">
             <LinearLayout
@@ -62,17 +66,15 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/time_total"
-                    android:textSize="22sp"
-                    android:textColor="@color/accent_cyan"
-                    android:paddingVertical="4dp"/>
-                <TextView
+                    android:text="@string/frequent_exercises"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"/>
+                <LinearLayout
+                    android:id="@+id/ranking"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/minutes"
-                    android:textSize="16sp"
-                    android:textColor="@color/text_light_primary"
-                    android:paddingVertical="4dp"/>
+                    android:orientation="vertical"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

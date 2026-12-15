@@ -11,4 +11,8 @@
         android:icon="@drawable/ic_sort"
         android:title="@string/descending"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/openDrawer"
+        android:title="@string/open_menu"
+        app:showAsAction="always" />
 </menu>

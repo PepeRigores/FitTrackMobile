@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/drawer"
-    android:background="@color/bg_dark">
+    android:background="@color/white">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -16,10 +16,14 @@
                 android:layout_height="?attr/actionBarSize"
                 android:id="@+id/toolbar"
                 android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-                app:navigationContentDescription="@string/open_menu"
+                android:paddingStart="16dp"
+                android:paddingEnd="0dp"
+                app:contentInsetStart="0dp"
                 app:navigationIconTint="@color/white"
-                app:titleTextColor="@color/white"
-                android:background="@color/surface_dark"/>
+                android:background="@color/surface_dark">
+
+                <include layout="@layout/website_title"/>
+            </com.google.android.material.appbar.MaterialToolbar>
         </com.google.android.material.appbar.AppBarLayout>
         <FrameLayout
             android:layout_width="match_parent"
@@ -50,17 +54,51 @@
             app:itemIconTint="@color/menu_item"
             app:itemTextColor="@color/menu_item"
             android:background="@color/surface_dark"
+            app:itemActiveIndicatorStyle="@style/ActiveTab"
             app:menu="@menu/bottom"
             app:labelVisibilityMode="selected"/>
     </LinearLayout>
-    <com.google.android.material.navigation.NavigationView
+    <LinearLayout
+        android:id="@+id/drawerPanel"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:id="@+id/navigation"
-        app:itemIconTint="@color/menu_item"
-        app:itemTextColor="@color/menu_item"
+        android:layout_gravity="end"
         android:background="@color/surface_dark"
-        android:layout_gravity="start"
-        app:menu="@menu/drawer"
-        app:headerLayout="@layout/header"/>
+        android:orientation="vertical">
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigation"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/surface_dark"
+            app:elevation="0dp"
+            app:itemIconTint="@color/menu_item"
+            app:itemTextColor="@color/menu_item"
+            app:itemShapeFillColor="@color/nav_fill"
+            app:menu="@menu/drawer"
+            app:headerLayout="@layout/header"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/surface_border"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/logout"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
+            android:gravity="start|center_vertical"
+            android:paddingStart="28dp"
+            android:paddingEnd="16dp"
+            android:text="@string/logout"
+            android:textSize="14sp"
+            android:textColor="@color/white"
+            app:icon="@drawable/ic_logout"
+            app:iconPadding="14sp"
+            app:iconSize="24dp"
+            app:iconTint="#FFC107"/>
+    </LinearLayout>
 </androidx.drawerlayout.widget.DrawerLayout>

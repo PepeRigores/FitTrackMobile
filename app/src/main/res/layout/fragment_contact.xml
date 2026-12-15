@@ -12,14 +12,14 @@
             android:layout_height="wrap_content"
             android:text="@string/demo_contact"
             android:textSize="21sp"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/heading"
             android:paddingVertical="4dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/details"
             android:textSize="16sp"
-            android:textColor="@color/text_light_primary"
+            android:textColor="@color/surface_dark"
             android:paddingVertical="4dp"/>
         <com.google.android.material.button.MaterialButton
             android:layout_width="match_parent"

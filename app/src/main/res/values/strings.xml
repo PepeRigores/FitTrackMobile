@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">FitTrackMobile</string>
+    <string name="app_name">Fitness Tracker</string>
 
     <!-- Splash Screen -->
     <string name="splash_title">Fitness Tracker</string>
@@ -46,14 +46,14 @@
 
     <!-- Área privada -->
     <string name="phone" translatable="false">+12025550123</string>
-    <string name="address" translatable="false">alex@example.com</string>
+    <string name="address" translatable="false">pepe@example.com</string>
     <string name="exercises">Ejercicios</string>
-    <string name="routines">Rutinas</string>
-    <string name="progress">Progreso</string>
+    <string name="routines">Entrenamientos</string>
+    <string name="progress">Estadísticas</string>
     <string name="contact">Contacto</string>
     <string name="preferences">Preferencias</string>
     <string name="logout">Cerrar sesión</string>
-    <string name="user_demo">Alex Martín · Perfil de prueba</string>
+    <string name="user_demo">Pepe · Perfil de prueba</string>
     <string name="open_menu">Abrir menú</string>
     <string name="search">Buscar por nombre</string>
     <string name="ascending">Ordenar de A a Z</string>
@@ -74,10 +74,6 @@
     <string name="routine_detail">30 min · 3 series\nSentadillas, flexiones y remo</string>
     <string name="routine_two">Zona media</string>
     <string name="routine_extra">15 min · 4 series\nPlancha y abdominales</string>
-    <string name="week">Esta semana</string>
-    <string name="weekly">3 de 4 sesiones completadas</string>
-    <string name="time_total">Tiempo de entrenamiento</string>
-    <string name="minutes">90 min · 15 min más que la semana pasada</string>
     <string name="demo_contact">Contacto de demostración</string>
     <string name="details">%1$s\n%2$s</string>
     <string name="call">Llamar</string>
@@ -117,4 +113,13 @@
     <string name="calf_raises">Elevación de talones</string>
     <string name="calf_raises_detail">Sube de puntillas y baja despacio.</string>
     <string name="muscle_calves">Gemelos</string>
+    <string name="total_workouts">Entrenamientos Totales</string>
+    <string name="logged_exercises">Ejercicios Registrados</string>
+    <string name="active_days">Días Activos</string>
+    <string name="recent_workouts">Entrenamientos (Últimos 30 días)</string>
+    <string name="frequent_exercises">Ejercicios más frecuentes</string>
+    <string name="times_count">%1$d veces</string>
+    <string name="demo_date">15 dic</string>
+    <string name="once">1 vez</string>
+    <string name="open_website">Abrir la web de Fitness Tracker</string>
 </resources>

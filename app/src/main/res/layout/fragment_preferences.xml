@@ -13,7 +13,7 @@
             android:id="@+id/language"
             android:text="@string/language"
             android:minHeight="72dp"
-            android:textColor="@color/white"
+            android:textColor="@color/heading"
             android:checked="false"/>
         <com.google.android.material.materialswitch.MaterialSwitch
             android:layout_width="match_parent"
@@ -21,7 +21,7 @@
             android:id="@+id/theme_mode"
             android:text="@string/theme_mode"
             android:minHeight="72dp"
-            android:textColor="@color/white"
+            android:textColor="@color/heading"
             android:checked="true"/>
         <com.google.android.material.materialswitch.MaterialSwitch
             android:layout_width="match_parent"
@@ -29,7 +29,7 @@
             android:id="@+id/notifications"
             android:text="@string/notifications"
             android:minHeight="72dp"
-            android:textColor="@color/white"
+            android:textColor="@color/heading"
             android:checked="false"/>
     </LinearLayout>
 </ScrollView>

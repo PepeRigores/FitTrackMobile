@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FitTrackMobile</string>
+    <string name="app_name">Fitness Tracker</string>
 
     <!-- Splash Screen -->
     <string name="splash_title">Fitness Tracker</string>
@@ -47,12 +47,12 @@
 
     <!-- Área privada -->
     <string name="exercises">Exercises</string>
-    <string name="routines">Routines</string>
-    <string name="progress">Progress</string>
+    <string name="routines">Workouts</string>
+    <string name="progress">Statistics</string>
     <string name="contact">Contact</string>
     <string name="preferences">Settings</string>
     <string name="logout">Log out</string>
-    <string name="user_demo">Alex Martín · Demo account</string>
+    <string name="user_demo">Pepe · Demo account</string>
     <string name="open_menu">Open menu</string>
     <string name="search">Search by name</string>
     <string name="ascending">Sort A to Z</string>
@@ -73,10 +73,6 @@
     <string name="routine_detail">30 min · 3 sets\nSquats, push-ups and rows</string>
     <string name="routine_two">Core stability</string>
     <string name="routine_extra">15 min · 4 sets\nPlanks and crunches</string>
-    <string name="week">This week</string>
-    <string name="weekly">3 of 4 sessions completed</string>
-    <string name="time_total">Training time</string>
-    <string name="minutes">90 min · 15 min more than last week</string>
     <string name="demo_contact">Demo contact</string>
     <string name="details">%1$s\n%2$s</string>
     <string name="call">Call</string>
@@ -116,4 +112,13 @@
     <string name="calf_raises">Calf raises</string>
     <string name="calf_raises_detail">Rise onto your toes and lower slowly.</string>
     <string name="muscle_calves">Calves</string>
+    <string name="total_workouts">Total Workouts</string>
+    <string name="logged_exercises">Logged Exercises</string>
+    <string name="active_days">Active Days</string>
+    <string name="recent_workouts">Workouts (Last 30 Days)</string>
+    <string name="frequent_exercises">Most Frequent Exercises</string>
+    <string name="times_count">%1$d times</string>
+    <string name="demo_date">Dec 15</string>
+    <string name="once">Once</string>
+    <string name="open_website">Open Fitness Tracker website</string>
 </resources>

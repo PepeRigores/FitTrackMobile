@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:startDestination="@id/exercises"
+    app:startDestination="@id/progress"
     android:id="@+id/home_graph">
     <fragment
         android:id="@id/exercises"

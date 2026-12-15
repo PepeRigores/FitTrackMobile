@@ -28,7 +28,7 @@ class ItemAdapter(private val toggle: (Int) -> Unit) :
             muscle.setText(item.muscle)
             description.setText(item.description)
             icon.setImageResource(item.icon)
-            val color = if (item.favorite) R.color.accent_orange else R.color.text_light_secondary
+            val color = if (item.favorite) R.color.brand_red else R.color.text_light_secondary
             favorite.setColorFilter(root.context.getColor(color))
             val action = if (item.favorite) R.string.favorite_remove else R.string.favorite_add
             favorite.contentDescription = root.context.getString(action, name.text)

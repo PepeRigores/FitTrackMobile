@@ -7,7 +7,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/tabs"
-        app:tabSelectedTextColor="@color/accent_cyan"
+        android:background="@color/surface_dark"
+        app:tabSelectedTextColor="@color/light_blue"
         app:tabTextColor="@color/text_light_secondary"/>
     <androidx.viewpager2.widget.ViewPager2
         android:layout_width="match_parent"

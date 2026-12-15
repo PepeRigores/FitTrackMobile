@@ -3,6 +3,14 @@
     <group
         android:checkableBehavior="single">
         <item
+            android:id="@+id/progress"
+            android:title="@string/progress"
+            android:icon="@drawable/ic_progress"/>
+        <item
+            android:id="@+id/routines"
+            android:title="@string/routines"
+            android:icon="@drawable/ic_routines"/>
+        <item
             android:id="@+id/exercises"
             android:title="@string/exercises"
             android:icon="@drawable/ic_exercises"/>
@@ -14,16 +22,5 @@
             android:id="@+id/preferences"
             android:title="@string/preferences"
             android:icon="@drawable/ic_preferences"/>
-        <item
-            android:id="@+id/routines"
-            android:title="@string/routines"
-            android:icon="@drawable/ic_routines"/>
-        <item
-            android:id="@+id/progress"
-            android:title="@string/progress"
-            android:icon="@drawable/ic_progress"/>
     </group>
-    <item
-        android:id="@+id/logout"
-        android:title="@string/logout"/>
 </menu>
