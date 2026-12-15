@@ -1,0 +1,6 @@
+package com.example.fittrackmobile.fragments
+
+import androidx.fragment.app.Fragment
+import com.example.fittrackmobile.R
+
+class RutinasFragment : Fragment(R.layout.fragment_rutinas)

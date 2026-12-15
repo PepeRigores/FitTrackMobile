@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/demo_contact"
+            android:textSize="21sp"
+            android:textColor="@color/accent_cyan"
+            android:paddingVertical="4dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/details"
+            android:textSize="16sp"
+            android:textColor="@color/text_light_primary"
+            android:paddingVertical="4dp"/>
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/call"
+            android:text="@string/call"
+            android:layout_marginTop="16dp"/>
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/chat"
+            android:text="@string/chat"
+            android:layout_marginTop="16dp"/>
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/email_action"
+            android:text="@string/email_action"
+            android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</ScrollView>
