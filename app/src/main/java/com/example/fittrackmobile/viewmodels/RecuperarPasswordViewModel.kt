@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.fittrackmobile.R
 import com.example.fittrackmobile.util.isValidEmail
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
+import com.example.fittrackmobile.FitApp
+import com.example.fittrackmobile.data.messageId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,7 @@ data class RecuperarPasswordUiState(
 )
 
 sealed class RecuperarPasswordEvent {
+    data class Failure(val message: Int) : RecuperarPasswordEvent()
     object EnvioExitoso : RecuperarPasswordEvent()
 }
 
@@ -45,12 +47,23 @@ class RecuperarPasswordViewModel : ViewModel() {
     }
 
     fun enviarInstrucciones() {
-        if (!uiState.value.isFormValid || uiState.value.isLoading) return
+        val state = uiState.value
+        if (!state.isFormValid) return
+        submit(RecuperarPasswordEvent.EnvioExitoso) { FitApp.api.mail("reset", state.email) }
+    }
+
+    private fun submit(success: RecuperarPasswordEvent, action: suspend () -> Unit) {
+        if (uiState.value.isLoading) return
+        _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            delay(1000)
-            _uiState.update { it.copy(isLoading = false) }
-            _events.send(RecuperarPasswordEvent.EnvioExitoso)
+            try {
+                action()
+                _events.send(success)
+            } catch (e: Exception) {
+                _events.send(RecuperarPasswordEvent.Failure(e.messageId()))
+            } finally {
+                _uiState.update { it.copy(isLoading = false) }
+            }
         }
     }
 }

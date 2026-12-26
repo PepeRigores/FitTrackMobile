@@ -27,7 +27,7 @@ import com.example.fittrackmobile.viewmodels.ListViewModel
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
-    private val model: ListViewModel by viewModels()
+    val model: ListViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentHomeBinding.bind(view)
@@ -60,9 +60,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
         binding.logout.setOnClickListener {
             binding.drawer.closeDrawers()
-            findNavController().navigate(R.id.logoutToLogin)
+            model.logout()
+            if (com.example.fittrackmobile.BuildConfig.GOOGLE_ID.isNotBlank()) {
+                val manager = androidx.credentials.CredentialManager.create(requireContext())
+                requireActivity().lifecycleScope.launch {
+                    try {
+                        manager.clearCredentialState(androidx.credentials.ClearCredentialStateRequest())
+                    } catch (_: androidx.credentials.exceptions.ClearCredentialException) {
+                        // Local JWTs are already cleared independently of Google.
+                    }
+                }
+            }
         }
 
+        binding.fab.contentDescription = getString(R.string.create_global)
+        binding.fab.setOnClickListener { edit("ejercicios") }
+        val header = binding.navigation.getHeaderView(0)
         activity.addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
                 menuInflater.inflate(R.menu.toolbar, menu)
@@ -95,6 +108,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
 
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                if (menuItem.itemId == R.id.refreshData) {
+                    model.refresh()
+                    return true
+                }
                 if (menuItem.itemId == R.id.openDrawer) {
                     binding.drawer.openDrawer(binding.drawerPanel)
                     return true
@@ -114,15 +131,46 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 model.search("")
             }
             activity.invalidateMenu()
-            binding.fab.isVisible = exercises && !model.state.value.favoritesTab
+            binding.fab.isVisible = model.state.value.editable && exercises && !model.state.value.favoritesTab
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                model.state.collect {
-                    binding.fab.isVisible = nav.currentDestination?.id == R.id.exercises && !it.favoritesTab
+                model.state.collect { state ->
+                    if (state.saved) {
+                        android.widget.Toast.makeText(requireContext(), R.string.changes_saved, android.widget.Toast.LENGTH_SHORT).show()
+                        model.acknowledgeSave()
+                    }
+                    state.error?.let {
+                        android.widget.Toast.makeText(requireContext(), it, android.widget.Toast.LENGTH_LONG).show()
+                        model.dismissError()
+                    }
+                    if (state.signedOut) {
+                        if (findNavController().currentDestination?.id == R.id.homeFragment) {
+                            findNavController().navigate(R.id.logoutToLogin)
+                        }
+                        return@collect
+                    }
+                    val data = state.snapshot
+                    header.findViewById<android.widget.TextView>(R.id.accountEmail).text = data?.email
+                    header.findViewById<android.widget.TextView>(R.id.accountRole).text = when (data?.role) {
+                        "entrenador" -> getString(R.string.trainer_role)
+                        "admin" -> getString(R.string.admin_role)
+                        "usuario" -> getString(R.string.user_role)
+                        else -> ""
+                    }
+                    binding.fab.isVisible = state.editable && !state.loading &&
+                        nav.currentDestination?.id == R.id.exercises && !state.favoritesTab
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Preserve the current form and selection across configuration changes.
+        if (model.state.value.snapshot == null ||
+            childFragmentManager.findFragmentByTag("picker") == null &&
+            childFragmentManager.findFragmentByTag("editor") == null) model.refresh()
     }
 
     private fun sortTitle() =

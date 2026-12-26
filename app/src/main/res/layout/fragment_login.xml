@@ -89,7 +89,7 @@
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword"
+                android:saveEnabled="false" android:inputType="textPassword"
                 android:maxLines="1"
                 android:textColor="@color/text_light_primary" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -105,6 +105,16 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tilPassword" />
+        <TextView
+            android:id="@+id/resend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/resend"
+            android:textColor="@color/light_blue"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvRecuperarPassword" />
+
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIniciarSesion"
@@ -119,7 +129,7 @@
             app:cornerRadius="14dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvRecuperarPassword" />
+            app:layout_constraintTop_toBottomOf="@+id/resend" />
 
         <LinearLayout
             android:id="@+id/llDivider"

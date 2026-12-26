@@ -37,9 +37,9 @@ class LoginViewModelTest {
     }
 
     @Test
-    fun testPasswordCortaDeshabilitaFormulario() {
+    fun testPasswordDemasiadoLargaDeshabilitaFormulario() {
         viewModel.onEmailChanged("usuario@ejemplo.com")
-        viewModel.onPasswordChanged("12345")
+        viewModel.onPasswordChanged("a".repeat(257))
 
         val state = viewModel.uiState.value
         assertFalse(state.isFormValid)

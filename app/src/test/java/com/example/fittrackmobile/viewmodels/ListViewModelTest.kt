@@ -1,18 +1,14 @@
 package com.example.fittrackmobile.viewmodels
 
-import com.example.fittrackmobile.recycler.catalog
+import com.example.fittrackmobile.recycler.Exercise
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ListViewModelTest {
     private val model = ListViewModel()
-    private val names = catalog.mapIndexed { index, exercise ->
-        exercise.name to ('L' - index).toString()
-    }.toMap()
-
-    private fun rows(favorites: Boolean = false) =
-        model.state.value.visible(names::getValue, favorites)
+    private val catalog = List(12) { Exercise(it, ('L' - it).toString(), "Core", "Yoga", "reps") }
+    private fun rows(favorites: Boolean = false) = model.state.value.visible(favorites, catalog)
 
     @Test
     fun searchIgnoresCaseAndOuterSpaces() {
@@ -36,7 +32,8 @@ class ListViewModelTest {
     @Test
     fun favoritesStayInSyncAcrossFiltersAndTabs() {
         val exercise = catalog.first()
-        model.toggleFavorite(exercise.name)
+        var ids = setOf(exercise.id)
+        fun rows(only: Boolean = false) = model.state.value.copy(favorites = ids).visible(only, catalog)
         assertTrue(rows().last().favorite)
         model.selectTab(true)
         assertEquals(listOf(exercise.copy(favorite = true)), rows(true))
@@ -44,7 +41,7 @@ class ListViewModelTest {
         assertTrue(rows(true).isEmpty())
         model.search("")
         assertEquals(1, rows(true).size)
-        model.toggleFavorite(exercise.name)
+        ids = emptySet()
         assertTrue(rows(true).isEmpty())
         assertEquals(exercise, rows().last())
     }

@@ -25,11 +25,10 @@ class RegistroViewModelTest {
     }
 
     @Test
-    fun testNombreVacioInvalidaFormulario() {
-        viewModel.onNombreChanged("")
+    fun testPasswordCortaInvalidaFormulario() {
         viewModel.onEmailChanged("juan@ejemplo.com")
-        viewModel.onPasswordChanged("secret123")
-        viewModel.onConfirmarPasswordChanged("secret123")
+        viewModel.onPasswordChanged("short")
+        viewModel.onConfirmarPasswordChanged("short")
 
         val state = viewModel.uiState.value
         assertFalse(state.isFormValid)
@@ -37,7 +36,6 @@ class RegistroViewModelTest {
 
     @Test
     fun testPasswordsNoCoincidenDeshabilitaFormulario() {
-        viewModel.onNombreChanged("Juan Pérez")
         viewModel.onEmailChanged("juan@ejemplo.com")
         viewModel.onPasswordChanged("secret123")
         viewModel.onConfirmarPasswordChanged("diferente")
@@ -49,14 +47,12 @@ class RegistroViewModelTest {
 
     @Test
     fun testTodosLosCamposValidosHabilitanFormulario() {
-        viewModel.onNombreChanged("Juan Pérez")
         viewModel.onEmailChanged("juan@ejemplo.com")
         viewModel.onPasswordChanged("secret123")
         viewModel.onConfirmarPasswordChanged("secret123")
 
         val state = viewModel.uiState.value
         assertTrue(state.isFormValid)
-        assertNull(state.nombreError)
         assertNull(state.emailError)
         assertNull(state.passwordError)
         assertNull(state.confirmarPasswordError)

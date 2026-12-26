@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import com.example.fittrackmobile.BuildConfig
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -38,6 +40,14 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val state = viewModel.uiState.value
+        if (binding.etEmail.text?.toString() != state.email) {
+            binding.etEmail.setText(state.email)
+        }
+        if (binding.etPassword.text?.toString() != state.password) {
+            binding.etPassword.setText(state.password)
+        }
+
         setupListeners()
         observeViewModel()
     }
@@ -55,10 +65,13 @@ class LoginFragment : Fragment() {
             viewModel.iniciarSesion()
         }
 
+        binding.btnGoogleSignIn.isVisible = BuildConfig.GOOGLE_ID.isNotBlank()
+        binding.llDivider.isVisible = BuildConfig.GOOGLE_ID.isNotBlank()
         binding.btnGoogleSignIn.setOnClickListener {
-            viewModel.iniciarSesionGoogle()
+            googleSignIn(viewModel::google)
         }
 
+        binding.resend.setOnClickListener { viewModel.resend() }
         binding.tvRecuperarPassword.setOnClickListener {
             findNavController().navigate(R.id.action_loginFragment_to_recuperarPasswordFragment)
         }
@@ -86,13 +99,6 @@ class LoginFragment : Fragment() {
     }
 
     private fun renderUi(state: LoginUiState) {
-        if (binding.etEmail.text?.toString() != state.email) {
-            binding.etEmail.setText(state.email)
-        }
-        if (binding.etPassword.text?.toString() != state.password) {
-            binding.etPassword.setText(state.password)
-        }
-
         binding.tilEmail.error = state.emailError?.let { getString(it) }
         binding.tilPassword.error = state.passwordError?.let { getString(it) }
 
@@ -110,13 +116,9 @@ class LoginFragment : Fragment() {
 
     private fun handleEvent(event: LoginEvent) {
         when (event) {
-            is LoginEvent.LoginSuccess -> {
-                Toast.makeText(requireContext(), R.string.login_simulado, Toast.LENGTH_SHORT).show()
-                findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
-            }
-            is LoginEvent.GoogleSuccess -> {
-                Toast.makeText(requireContext(), R.string.google_simulado, Toast.LENGTH_SHORT).show()
-            }
+            is LoginEvent.Failure -> Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
+            LoginEvent.LoginSuccess -> openHome()
+            LoginEvent.MailSent -> Toast.makeText(requireContext(), R.string.verify_sent, Toast.LENGTH_LONG).show()
         }
     }
 

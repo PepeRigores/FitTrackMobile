@@ -25,28 +25,36 @@ class ProgresoFragment : Fragment(R.layout.fragment_progreso) {
             card.icon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 28))
         }
 
-        // Datos de la vista previa local.
-        val workouts = 2
-        val exercises = listOf(R.string.squat to 2, R.string.row to 2, R.string.plank to 1)
-        addMetric(R.string.total_workouts, workouts, R.drawable.ic_activity, R.color.primary_electric)
-        addMetric(R.string.logged_exercises, exercises.sumOf { it.second }, R.drawable.dumbbell, R.color.brand_red)
-        addMetric(R.string.active_days, 1, R.drawable.ic_routines, R.color.light_blue)
+        binding.status.setOnClickListener { home().model.refresh() }
+        observeData { state ->
+            val progress = state.snapshot?.progress
+            binding.status.setText(if (state.loading) R.string.loading_data else R.string.refresh_data)
+            binding.stats.removeAllViews()
+            binding.chart.removeAllViews()
+            binding.ranking.removeAllViews()
+            if (progress == null) return@observeData
+            addMetric(R.string.total_workouts, progress.workouts, R.drawable.ic_activity, R.color.primary_electric)
+            addMetric(R.string.logged_exercises, progress.records, R.drawable.dumbbell, R.color.brand_red)
+            addMetric(R.string.day_period, progress.days.size, R.drawable.ic_routines, R.color.light_blue)
 
-        fun chartLabel(label: String) = TextView(requireContext()).apply {
-            text = label
-            gravity = android.view.Gravity.CENTER
-            setTextColor(context.getColor(R.color.white))
-        }
-        val dp = resources.displayMetrics.density
-        binding.chart.addView(chartLabel(workouts.toString()))
-        val bar = View(requireContext()).apply { setBackgroundResource(R.color.primary_electric) }
-        binding.chart.addView(bar, (120 * dp).toInt(), (workouts * 36 * dp).toInt())
-        binding.chart.addView(chartLabel(getString(R.string.demo_date)))
-
-        for ((exercise, count) in exercises) {
-            val row = StatRowBinding.inflate(layoutInflater, binding.ranking, true)
-            row.exercise.setText(exercise)
-            row.frequency.text = if (count == 1) getString(R.string.once) else getString(R.string.times_count, count)
+            fun label(value: String) = TextView(requireContext()).apply {
+                text = value
+                setTextColor(context.getColor(R.color.white))
+            }
+            val dp = resources.displayMetrics.density
+            val max = progress.days.maxOfOrNull { it.second } ?: 1
+            if (progress.days.isEmpty()) binding.chart.addView(label(getString(R.string.no_data)))
+            for ((day, count) in progress.days) {
+                binding.chart.addView(label("$day · $count"))
+                val bar = View(requireContext()).apply { setBackgroundResource(R.color.primary_electric) }
+                binding.chart.addView(bar, (180 * dp * count / max).toInt(), (8 * dp).toInt())
+            }
+            if (progress.ranking.isEmpty()) binding.ranking.addView(label(getString(R.string.no_data)))
+            for ((exercise, count) in progress.ranking) {
+                val row = StatRowBinding.inflate(layoutInflater, binding.ranking, true)
+                row.exercise.text = exercise
+                row.frequency.text = if (count == 1) getString(R.string.once) else getString(R.string.times_count, count)
+            }
         }
     }
 }

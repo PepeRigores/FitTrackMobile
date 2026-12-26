@@ -1,0 +1,59 @@
+<resources>
+    <string name="network_failed">No se pudo conectar. Comprueba la conexión y vuelve a cargar.</string>
+    <string name="wrong_credentials">Correo o contraseña incorrectos.</string>
+    <string name="invalid_fields">Comprueba los campos. Al registrarte usa una contraseña segura de 8 caracteres o más.</string>
+    <string name="verify_needed">Verifica tu correo primero. Puedes solicitar otro enlace.</string>
+    <string name="verify_sent">Si la solicitud es válida, recibirás un enlace. Ábrelo en el navegador y confirma tu contraseña antes de entrar.</string>
+    <string name="reset_sent">Si la solicitud es válida, recibirás un enlace para cambiar tu contraseña en el navegador.</string>
+    <string name="resend">Reenviar verificación</string>
+    <string name="new_password_rule">Usa al menos 8 caracteres.</string>
+    <string name="forbidden">No tienes permiso para esta acción.</string>
+    <string name="not_found">El elemento ya no está disponible.</string>
+    <string name="conflict">Hay datos vinculados. En Google, usa el acceso original.</string>
+    <string name="rate_limit">Demasiados intentos. Espera unos minutos.</string>
+    <string name="unavailable">Servicio no disponible.</string>
+    <string name="google_failed">No se pudo iniciar sesión con Google.</string>
+    <string name="expired">Sesión caducada. Vuelve a entrar.</string>
+    <string name="refresh_data">Actualizar datos</string>
+    <string name="create_workout">Nuevo entrenamiento</string>
+    <string name="no_workouts">Aún no hay entrenamientos.</string>
+    <string name="no_data">Sin datos todavía</string>
+    <string name="save_item">Guardar</string>
+    <string name="edit_item">Editar</string>
+    <string name="remove_item">Eliminar</string>
+    <string name="confirm_remove">¿Eliminar este elemento y sus registros?</string>
+    <string name="place">Lugar</string>
+    <string name="notes">Notas</string>
+    <string name="date_time">Fecha y hora local (AAAA-MM-DD HH:mm)</string>
+    <string name="sets">Series</string>
+    <string name="amount">Cantidad</string>
+    <string name="kg">Peso (kg)</string>
+    <string name="rest_seconds">Descanso (s)</string>
+    <string name="exercise_name">Nombre del ejercicio</string>
+    <string name="trainer_role">Entrenador</string>
+    <string name="admin_role">Administrador</string>
+    <string name="user_role">Usuario</string>
+    <string name="invalid_input">Revisa los campos y el formato de fecha.</string>
+    <string name="sync_failed">No se pudo actualizar. Recarga antes de repetir la operación.</string>
+    <string name="loading_data">Cargando…</string>
+    <string name="edit_hint">Toca para editar</string>
+    <string name="day_period">Días activos (4 semanas)</string>
+    <string name="minute_unit">min</string>
+    <string name="rep_unit">reps</string>
+    <string name="arms">Brazos</string>
+    <string name="other_category">Otro</string>
+    <string name="strength">Fuerza</string>
+    <string name="calisthenics">Calistenia</string>
+    <string name="flexibility">Flexibilidad</string>
+    <string name="catalog_search">Nombre o categoría</string>
+    <string name="no_matches">Sin coincidencias</string>
+    <string name="pick_existing">Elige un ejercicio</string>
+    <string name="already_added">Añadido</string>
+    <string name="choose_item">Elegir</string>
+    <string name="create_global">Crear ejercicio del catálogo</string>
+    <string name="changes_saved">Cambios guardados</string>
+    <string name="distance_km">Distancia (km)</string>
+    <item type="id" name="picker_list"/>
+    <item type="id" name="picker_search"/>
+    <item type="id" name="picker_favorites"/>
+</resources>

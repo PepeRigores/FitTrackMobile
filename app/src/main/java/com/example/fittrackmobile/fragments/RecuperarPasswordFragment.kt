@@ -38,6 +38,11 @@ class RecuperarPasswordFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val state = viewModel.uiState.value
+        if (binding.etEmail.text?.toString() != state.email) {
+            binding.etEmail.setText(state.email)
+        }
+
         setupListeners()
         observeViewModel()
     }
@@ -74,10 +79,6 @@ class RecuperarPasswordFragment : Fragment() {
     }
 
     private fun renderUi(state: RecuperarPasswordUiState) {
-        if (binding.etEmail.text?.toString() != state.email) {
-            binding.etEmail.setText(state.email)
-        }
-
         binding.tilEmail.error = state.emailError?.let { getString(it) }
 
         binding.btnEnviar.isEnabled = state.isFormValid && !state.isLoading
@@ -92,8 +93,9 @@ class RecuperarPasswordFragment : Fragment() {
 
     private fun handleEvent(event: RecuperarPasswordEvent) {
         when (event) {
+            is RecuperarPasswordEvent.Failure -> Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
             is RecuperarPasswordEvent.EnvioExitoso -> {
-                Toast.makeText(requireContext(), R.string.recuperacion_simulada, Toast.LENGTH_LONG).show()
+                Toast.makeText(requireContext(), R.string.reset_sent, Toast.LENGTH_LONG).show()
                 volverAlLogin()
             }
         }

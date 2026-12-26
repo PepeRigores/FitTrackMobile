@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import com.example.fittrackmobile.BuildConfig
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -38,14 +40,22 @@ class RegistroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val state = viewModel.uiState.value
+        if (binding.etEmail.text?.toString() != state.email) {
+            binding.etEmail.setText(state.email)
+        }
+        if (binding.etPassword.text?.toString() != state.password) {
+            binding.etPassword.setText(state.password)
+        }
+        if (binding.etConfirmarPassword.text?.toString() != state.confirmarPassword) {
+            binding.etConfirmarPassword.setText(state.confirmarPassword)
+        }
+
         setupListeners()
         observeViewModel()
     }
 
     private fun setupListeners() {
-        binding.etNombre.doAfterTextChanged {
-            viewModel.onNombreChanged(it?.toString().orEmpty())
-        }
 
         binding.etEmail.doAfterTextChanged {
             viewModel.onEmailChanged(it?.toString().orEmpty())
@@ -63,8 +73,10 @@ class RegistroFragment : Fragment() {
             viewModel.registrar()
         }
 
+        binding.btnGoogleSignUp.isVisible = BuildConfig.GOOGLE_ID.isNotBlank()
+        binding.llDividerRegistro.isVisible = BuildConfig.GOOGLE_ID.isNotBlank()
         binding.btnGoogleSignUp.setOnClickListener {
-            viewModel.registrarGoogle()
+            googleSignIn(viewModel::google)
         }
 
         binding.tvIrALogin.setOnClickListener {
@@ -90,20 +102,6 @@ class RegistroFragment : Fragment() {
     }
 
     private fun renderUi(state: RegistroUiState) {
-        if (binding.etNombre.text?.toString() != state.nombre) {
-            binding.etNombre.setText(state.nombre)
-        }
-        if (binding.etEmail.text?.toString() != state.email) {
-            binding.etEmail.setText(state.email)
-        }
-        if (binding.etPassword.text?.toString() != state.password) {
-            binding.etPassword.setText(state.password)
-        }
-        if (binding.etConfirmarPassword.text?.toString() != state.confirmarPassword) {
-            binding.etConfirmarPassword.setText(state.confirmarPassword)
-        }
-
-        binding.tilNombre.error = state.nombreError?.let { getString(it) }
         binding.tilEmail.error = state.emailError?.let { getString(it) }
         binding.tilPassword.error = state.passwordError?.let { getString(it) }
         binding.tilConfirmarPassword.error = state.confirmarPasswordError?.let { getString(it) }
@@ -121,12 +119,13 @@ class RegistroFragment : Fragment() {
 
     private fun handleEvent(event: RegistroEvent) {
         when (event) {
+            is RegistroEvent.Failure -> Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
             is RegistroEvent.RegistroExitoso -> {
-                Toast.makeText(requireContext(), R.string.registro_simulado, Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.verify_sent, Toast.LENGTH_LONG).show()
                 volverAlLogin()
             }
             is RegistroEvent.GoogleExitoso -> {
-                Toast.makeText(requireContext(), R.string.google_simulado, Toast.LENGTH_SHORT).show()
+                openHome()
             }
         }
     }

@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.fittrackmobile.R
 import com.example.fittrackmobile.util.isValidEmail
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
+import com.example.fittrackmobile.FitApp
+import com.example.fittrackmobile.data.messageId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,8 +24,9 @@ data class LoginUiState(
 )
 
 sealed class LoginEvent {
+    data class Failure(val message: Int) : LoginEvent()
     object LoginSuccess : LoginEvent()
-    object GoogleSuccess : LoginEvent()
+    object MailSent : LoginEvent()
 }
 
 class LoginViewModel : ViewModel() {
@@ -39,7 +41,7 @@ class LoginViewModel : ViewModel() {
         val emailValido = email.isValidEmail()
         val error = if (email.isNotEmpty() && !emailValido) R.string.error_email_requerido else null
         _uiState.update { state ->
-            val passwordValida = state.password.length >= 6
+            val passwordValida = state.password.length in 1..256
             state.copy(
                 email = email,
                 emailError = error,
@@ -49,7 +51,7 @@ class LoginViewModel : ViewModel() {
     }
 
     fun onPasswordChanged(password: String) {
-        val passwordValida = password.length >= 6
+        val passwordValida = password.length in 1..256
         val error = if (password.isNotEmpty() && !passwordValida) R.string.error_password_requerida else null
         _uiState.update { state ->
             val emailValido = state.email.isValidEmail()
@@ -62,22 +64,32 @@ class LoginViewModel : ViewModel() {
     }
 
     fun iniciarSesion() {
-        if (!uiState.value.isFormValid || uiState.value.isLoading) return
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            delay(1000)
-            _uiState.update { it.copy(isLoading = false) }
-            _events.send(LoginEvent.LoginSuccess)
-        }
+        val state = uiState.value
+        if (!state.isFormValid) return
+        submit(LoginEvent.LoginSuccess) { FitApp.api.authenticate(state.email, state.password) }
+    }
+    fun resend() {
+        val email = uiState.value.email
+        if (email.isValidEmail()) submit(LoginEvent.MailSent) { FitApp.api.mail("verify/resend", email) }
+        else _events.trySend(LoginEvent.Failure(R.string.error_email_requerido))
     }
 
-    fun iniciarSesionGoogle() {
+    fun google(token: String) = submit(LoginEvent.LoginSuccess) {
+        FitApp.api.authenticate(google = token)
+    }
+
+    private fun submit(success: LoginEvent, action: suspend () -> Unit) {
         if (uiState.value.isLoading) return
+        _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            delay(1000)
-            _uiState.update { it.copy(isLoading = false) }
-            _events.send(LoginEvent.GoogleSuccess)
+            try {
+                action()
+                _events.send(success)
+            } catch (e: Exception) {
+                _events.send(LoginEvent.Failure(e.messageId()))
+            } finally {
+                _uiState.update { it.copy(isLoading = false) }
+            }
         }
     }
 }

@@ -9,9 +9,6 @@
 
     <!-- Shared Auth -->
     <string name="envio_en_curso">Procesando…</string>
-    <string name="login_simulado">Inicio de sesión simulado completado.</string>
-    <string name="registro_simulado">Registro simulado completado. No se ha creado ninguna cuenta.</string>
-    <string name="google_simulado">Autenticación con Google simulada. No se ha iniciado sesión.</string>
     <string name="btn_continuar_google">Continuar con Google</string>
     <string name="divider_or">O CONTINÚA CON</string>
 
@@ -24,7 +21,7 @@
     <string name="no_tienes_cuenta">¿No tienes cuenta? </string>
     <string name="registrate_aqui">Regístrate</string>
     <string name="error_email_requerido">Ingresa un correo electrónico válido</string>
-    <string name="error_password_requerida">Ingresa tu contraseña (mínimo 6 caracteres)</string>
+    <string name="error_password_requerida">Introduce tu contraseña (máximo 256 caracteres)</string>
 
     <!-- Registro Screen -->
     <string name="registro_title">Crear Cuenta</string>
@@ -42,7 +39,6 @@
     <string name="recuperar_subtitle">Ingresa tu correo electrónico registrado y te enviaremos las instrucciones para restablecer tu contraseña.</string>
     <string name="btn_enviar_instrucciones">Enviar Instrucciones</string>
     <string name="volver_login">Volver al inicio de sesión</string>
-    <string name="recuperacion_simulada">Recuperación simulada. No se ha enviado ningún correo.</string>
 
     <!-- Área privada -->
     <string name="phone" translatable="false">+12025550123</string>
@@ -53,7 +49,6 @@
     <string name="contact">Contacto</string>
     <string name="preferences">Preferencias</string>
     <string name="logout">Cerrar sesión</string>
-    <string name="user_demo">Pepe · Perfil de prueba</string>
     <string name="open_menu">Abrir menú</string>
     <string name="search">Buscar por nombre</string>
     <string name="ascending">Ordenar de A a Z</string>
@@ -69,11 +64,6 @@
     <string name="language">Idioma · Español / Inglés</string>
     <string name="theme_mode">Tema · Claro / Oscuro</string>
     <string name="notifications">Notificaciones · Push / Email</string>
-    <string name="preview">Vista previa · Datos de ejemplo</string>
-    <string name="routine_one">Fuerza total</string>
-    <string name="routine_detail">30 min · 3 series\nSentadillas, flexiones y remo</string>
-    <string name="routine_two">Zona media</string>
-    <string name="routine_extra">15 min · 4 series\nPlancha y abdominales</string>
     <string name="demo_contact">Contacto de demostración</string>
     <string name="details">%1$s\n%2$s</string>
     <string name="call">Llamar</string>
@@ -116,10 +106,9 @@
     <string name="total_workouts">Entrenamientos Totales</string>
     <string name="logged_exercises">Ejercicios Registrados</string>
     <string name="active_days">Días Activos</string>
-    <string name="recent_workouts">Entrenamientos (Últimos 30 días)</string>
+    <string name="recent_workouts">Entrenamientos (Últimas 4 semanas)</string>
     <string name="frequent_exercises">Ejercicios más frecuentes</string>
     <string name="times_count">%1$d veces</string>
-    <string name="demo_date">15 dic</string>
     <string name="once">1 vez</string>
     <string name="open_website">Abrir la web de Fitness Tracker</string>
 </resources>

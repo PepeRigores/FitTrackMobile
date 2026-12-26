@@ -23,7 +23,10 @@ class TabFragment : Fragment(R.layout.fragment_tab) {
     val model: ListViewModel by viewModels({ requireParentFragment().requireParentFragment() })
     private var mediator: TabLayoutMediator? = null
     private val selection = object : ViewPager2.OnPageChangeCallback() {
-        override fun onPageSelected(position: Int) = model.selectTab(position == 1)
+        override fun onPageSelected(position: Int) {
+            model.selectTab(position == 1)
+            if (position == 1) model.refresh()
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -54,14 +57,26 @@ abstract class ExercisePage(private val onlyFavorites: Boolean) : Fragment(R.lay
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentListBinding.bind(view)
         val model = (requireParentFragment() as TabFragment).model
-        val adapter = ItemAdapter(model::toggleFavorite)
+        val adapter = ItemAdapter(model::toggleFavorite) { exercise ->
+            val home = requireParentFragment().requireParentFragment().requireParentFragment() as HomeFragment
+            if (model.state.value.editable) {
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(exercise.name)
+                    .setItems(arrayOf(getString(R.string.routines), getString(R.string.edit_item))) { _, choice ->
+                        if (choice == 0) home.pickWorkout(exercise) else home.edit("ejercicios", exercise.id)
+                    }.show()
+            } else home.pickWorkout(exercise)
+        }
         binding.items.adapter = adapter
         var previousOrder = model.state.value.ascending
         var previousQuery = model.state.value.query
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.state.collect { state ->
-                    val rows = state.visible({ getString(it) }, onlyFavorites)
+                    val rows = state.visible(onlyFavorites)
+                    binding.empty.setText(if (state.loading) R.string.loading_data
+                        else if (state.snapshot == null) R.string.refresh_data else R.string.empty)
+                    binding.empty.setOnClickListener { model.refresh() }
                     binding.empty.isVisible = rows.isEmpty()
                     val resetScroll = state.ascending != previousOrder || state.query != previousQuery
                     previousOrder = state.ascending

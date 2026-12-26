@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.fittrackmobile.R
 import com.example.fittrackmobile.util.isValidEmail
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
+import com.example.fittrackmobile.FitApp
+import com.example.fittrackmobile.data.messageId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,11 +15,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class RegistroUiState(
-    val nombre: String = "",
     val email: String = "",
     val password: String = "",
     val confirmarPassword: String = "",
-    val nombreError: Int? = null,
     val emailError: Int? = null,
     val passwordError: Int? = null,
     val confirmarPasswordError: Int? = null,
@@ -27,6 +26,7 @@ data class RegistroUiState(
 )
 
 sealed class RegistroEvent {
+    data class Failure(val message: Int) : RegistroEvent()
     object RegistroExitoso : RegistroEvent()
     object GoogleExitoso : RegistroEvent()
 }
@@ -39,51 +39,41 @@ class RegistroViewModel : ViewModel() {
     private val _events = Channel<RegistroEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
-    fun onNombreChanged(nombre: String) {
-        val current = _uiState.value
-        reevaluarEstado(nombre, current.email, current.password, current.confirmarPassword)
-    }
-
     fun onEmailChanged(email: String) {
         val current = _uiState.value
-        reevaluarEstado(current.nombre, email, current.password, current.confirmarPassword)
+        reevaluarEstado(email, current.password, current.confirmarPassword)
     }
 
     fun onPasswordChanged(password: String) {
         val current = _uiState.value
-        reevaluarEstado(current.nombre, current.email, password, current.confirmarPassword)
+        reevaluarEstado(current.email, password, current.confirmarPassword)
     }
 
     fun onConfirmarPasswordChanged(confirmarPassword: String) {
         val current = _uiState.value
-        reevaluarEstado(current.nombre, current.email, current.password, confirmarPassword)
+        reevaluarEstado(current.email, current.password, confirmarPassword)
     }
 
     private fun reevaluarEstado(
-        nombre: String,
         email: String,
         password: String,
         confirmarPassword: String
     ) {
-        val nombreValido = nombre.trim().isNotEmpty()
         val emailValido = email.isValidEmail()
-        val passwordValida = password.length >= 6
+        val passwordValida = password.length >= 8
         val confirmarValida = confirmarPassword.isNotEmpty() && confirmarPassword == password
 
-        val nombreErr = if (nombre.isNotEmpty() && !nombreValido) R.string.error_nombre_requerido else null
         val emailErr = if (email.isNotEmpty() && !emailValido) R.string.error_email_requerido else null
-        val passwordErr = if (password.isNotEmpty() && !passwordValida) R.string.error_password_requerida else null
+        val passwordErr = if (password.isNotEmpty() && !passwordValida) R.string.new_password_rule else null
         val confirmarErr = if (confirmarPassword.isNotEmpty() && !confirmarValida) R.string.error_passwords_no_coinciden else null
 
-        val formValido = nombreValido && emailValido && passwordValida && confirmarValida
+        val formValido = emailValido && passwordValida && confirmarValida
 
         _uiState.update {
             it.copy(
-                nombre = nombre,
                 email = email,
                 password = password,
                 confirmarPassword = confirmarPassword,
-                nombreError = nombreErr,
                 emailError = emailErr,
                 passwordError = passwordErr,
                 confirmarPasswordError = confirmarErr,
@@ -93,22 +83,27 @@ class RegistroViewModel : ViewModel() {
     }
 
     fun registrar() {
-        if (!uiState.value.isFormValid || uiState.value.isLoading) return
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            delay(1000)
-            _uiState.update { it.copy(isLoading = false) }
-            _events.send(RegistroEvent.RegistroExitoso)
-        }
+        val state = uiState.value
+        if (!state.isFormValid) return
+        submit(RegistroEvent.RegistroExitoso) { FitApp.api.mail("register", state.email, state.password) }
     }
 
-    fun registrarGoogle() {
+    fun google(token: String) = submit(RegistroEvent.GoogleExitoso) {
+        FitApp.api.authenticate(google = token)
+    }
+
+    private fun submit(success: RegistroEvent, action: suspend () -> Unit) {
         if (uiState.value.isLoading) return
+        _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            delay(1000)
-            _uiState.update { it.copy(isLoading = false) }
-            _events.send(RegistroEvent.GoogleExitoso)
+            try {
+                action()
+                _events.send(success)
+            } catch (e: Exception) {
+                _events.send(RegistroEvent.Failure(e.messageId()))
+            } finally {
+                _uiState.update { it.copy(isLoading = false) }
+            }
         }
     }
 }
