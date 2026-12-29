@@ -7,7 +7,7 @@ import android.widget.Toast
 import androidx.core.net.toUri
 import com.example.fittrackmobile.R
 
-private const val WEBSITE = "https://fitness-tracker-khaki-eight.vercel.app/"
+private const val WEBSITE = "https://fitness.joseconesa.com/"
 
 internal fun View.linkToWebsite() {
     contentDescription = context.getString(R.string.open_website)

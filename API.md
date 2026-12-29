@@ -8,12 +8,12 @@ Configurar mediante variables de entorno, propiedades Gradle del usuario o -P al
 
 | Propiedad | Valor predeterminado |
 | --- | --- |
-| FITTRACK_DEBUG_URL | obligatoria, por ejemplo http://10.0.2.2:18981/api/ para el emulador del Mac |
+| FITTRACK_DEBUG_URL | obligatoria: https://rigores.pythonanywhere.com/api/ para producción, o http://10.0.2.2:18981/api/ para pruebas locales |
 | FITTRACK_RELEASE_URL | https://rigores.pythonanywhere.com/api/ |
-| FITTRACK_DEBUG_GOOGLE_ID | vacío |
-| FITTRACK_RELEASE_GOOGLE_ID | vacío |
+| FITTRACK_DEBUG_GOOGLE_ID | ID público web de producción si se usa la API de producción; vacío en local |
+| FITTRACK_RELEASE_GOOGLE_ID | ID público web de producción si se usa la API de producción; vacío en otros entornos |
 
-Debug usa el paquete com.example.fittrackmobile.debug y solo permite HTTP en 10.0.2.2 o 127.0.0.1. En un dispositivo de pruebas se puede usar adb reverse y una URL local con 127.0.0.1. Release exige HTTPS y el paquete com.example.fittrackmobile. No activar release hasta desplegar y verificar el contrato nuevo con respaldo y verificación de que la clave activa es privada.
+Debug usa el paquete com.example.fittrackmobile.debug. Permite la URL HTTPS exacta de producción si se configura explícitamente, o una URL local; solo permite HTTP en 10.0.2.2 o 127.0.0.1. El modo producción comparte cuentas, entrenamientos y favoritos reales con la web, sin arrancar Django en el Mac. Las pruebas instrumentadas siguen bloqueadas fuera del entorno aislado. En un dispositivo de pruebas se puede usar adb reverse y una URL local con 127.0.0.1. Release exige HTTPS y el paquete com.example.fittrackmobile. No activar release hasta desplegar y verificar el contrato nuevo con respaldo y verificación de que la clave activa es privada.
 
 Los dos campos de Google son el **ID público del cliente web** que verifica el servidor de cada entorno. Registrar aparte los clientes Android con el nombre del paquete de cada variante y el SHA-1 de su certificado de firma, incluido el certificado de distribución cuando corresponda. Usar el mismo proyecto OAuth que el cliente web y un dispositivo compatible con Play Services. Nunca incluir un secreto OAuth. Credential Manager pide un ID token únicamente al pulsar el botón y lo intercambia en auth/google/. Sin configuración se oculta Google. Un conflicto de correo requiere entrar por el método anterior y vincular desde la web con contraseña y consentimiento.
 

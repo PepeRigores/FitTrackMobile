@@ -7,22 +7,25 @@ plugins {
 fun setting(key: String, fallback: String = "") =
     providers.gradleProperty(key).orElse(providers.environmentVariable(key)).getOrElse(fallback)
 
+val productionApi = "https://rigores.pythonanywhere.com/api/"
 val debugUrl = setting("FITTRACK_DEBUG_URL")
-val releaseUrl = setting("FITTRACK_RELEASE_URL", "https://rigores.pythonanywhere.com/api/")
+val releaseUrl = setting("FITTRACK_RELEASE_URL", productionApi)
+val productionGoogleId = "874867764344-0kfq7boujmgbqv2erm7nrpvvej91g72a.apps.googleusercontent.com"
+val debugGoogleId = setting("FITTRACK_DEBUG_GOOGLE_ID", if (debugUrl == productionApi) productionGoogleId else "")
 fun validateApi(raw: String, local: Boolean) {
     val uri = URI(raw)
     require(uri.userInfo == null && uri.query == null && uri.fragment == null &&
         uri.host != null && uri.path.endsWith("/api/")) { "Invalid FitTrack API URL" }
     if (local) {
-        require(uri.host in setOf("10.0.2.2", "127.0.0.1", "localhost") &&
-            uri.scheme in setOf("http", "https")) { "Debug requires a local API" }
+        require(raw == productionApi || (uri.host in setOf("10.0.2.2", "127.0.0.1", "localhost") &&
+            uri.scheme in setOf("http", "https"))) { "Debug requires a local API or the exact production HTTPS API" }
     } else {
         require(uri.scheme == "https") { "Release requires HTTPS" }
     }
 }
 if (debugUrl.isNotBlank()) validateApi(debugUrl, local = true)
 if (debugUrl.isBlank()) tasks.matching { it.name == "preDebugBuild" }.configureEach {
-    doFirst { error("Set FITTRACK_DEBUG_URL to an explicit local API ending in /api/") }
+    doFirst { error("Set FITTRACK_DEBUG_URL to the production HTTPS API or an explicit local API ending in /api/") }
 }
 validateApi(releaseUrl, local = false)
 
@@ -49,11 +52,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             buildConfigField("String", "API_URL", "\"$debugUrl\"")
-            buildConfigField("String", "GOOGLE_ID", "\"${setting("FITTRACK_DEBUG_GOOGLE_ID")}\"")
+            buildConfigField("String", "GOOGLE_ID", "\"$debugGoogleId\"")
         }
         release {
             buildConfigField("String", "API_URL", "\"$releaseUrl\"")
-            buildConfigField("String", "GOOGLE_ID", "\"${setting("FITTRACK_RELEASE_GOOGLE_ID")}\"")
+            buildConfigField("String", "GOOGLE_ID", "\"${setting("FITTRACK_RELEASE_GOOGLE_ID", if (releaseUrl == productionApi) productionGoogleId else "")}\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
