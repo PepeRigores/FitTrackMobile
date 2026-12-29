@@ -56,4 +56,5 @@
     <item type="id" name="picker_list"/>
     <item type="id" name="picker_search"/>
     <item type="id" name="picker_favorites"/>
+    <string name="google_not_completed">No se completó el acceso con Google. Puedes volver a intentarlo o entrar con tu correo y contraseña.</string>
 </resources>

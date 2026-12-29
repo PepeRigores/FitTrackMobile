@@ -53,4 +53,5 @@
     <string name="create_global">Create catalog exercise</string>
     <string name="changes_saved">Changes saved</string>
     <string name="distance_km">Distance (km)</string>
+    <string name="google_not_completed">Google sign-in was not completed. Try again or sign in with your email and password.</string>
 </resources>
