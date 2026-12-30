@@ -1,6 +1,12 @@
 package com.example.fittrackmobile.fragments
 
 import android.app.Dialog
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
+import com.example.fittrackmobile.data.ExerciseSet
+import com.example.fittrackmobile.data.setPayload
 import android.os.Bundle
 import android.text.InputType
 import android.widget.ArrayAdapter
@@ -51,7 +57,17 @@ internal fun HomeFragment.pickWorkout(exercise: Exercise) {
 }
 
 class Editor : DialogFragment() {
+    private var sets: SetEditor? = null
+    private var pendingRevision: Long? = null
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        sets?.save(outState)
+        pendingRevision?.let { outState.putLong("pendingRevision", it) }
+    }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        pendingRevision = savedInstanceState?.getLong("pendingRevision", -1)?.takeIf { it >= 0 }
         val home = requireParentFragment() as HomeFragment
         val ctx = requireContext()
         val state = home.model.state.value
@@ -114,25 +130,18 @@ class Editor : DialogFragment() {
                     text = exercise.name
                     textSize = 20f
                 })
-                val sets = input(R.string.sets, row?.sets?.toString() ?: if (exercise.unit == "reps") "3" else "1", true)
                 val unit = when (exercise.unit) {
                     "reps" -> R.string.rep_unit
                     "minutos" -> R.string.minute_unit
                     else -> R.string.distance_km
                 }
-                val amount = input(unit, row?.amount?.toString() ?: "10", true)
-                val weight = input(R.string.kg, row?.weight?.toString() ?: "0", true)
-                val rest = input(R.string.rest_seconds, if (row == null) "60" else row.rest?.toString().orEmpty(), true)
-                payload = {
-                    val reps = amount.value().replace(',', '.').toDouble()
-                    val kg = weight.value().replace(',', '.').toDouble()
-                    val pause = rest.value().takeIf { it.isNotEmpty() }?.toInt()
-                    require(sets.value().toInt() > 0 && reps.isFinite() && kg.isFinite() && kg >= 0 && (pause ?: 0) >= 0)
-                    require(if (exercise.unit == "km") reps >= 0.1 else reps >= 1 && reps % 1 == 0.0)
-                    JSONObject().put("ejercicio", exercise.id)
-                        .put("entrenamiento", workoutId).put("series", sets.value().toInt())
-                        .put("cantidad", reps).put("peso", kg).put("descanso", pause ?: JSONObject.NULL)
+                val initial = row?.details ?: List(if (exercise.unit == "reps") 3 else 1) {
+                    ExerciseSet(10.0, 0.0, 60)
                 }
+                val editor = SetEditor(fields, home.model, unit)
+                sets = editor
+                editor.initialize(savedInstanceState, initial)
+                payload = { setPayload(editor.values(), exercise.unit, workoutId, selected, id != null) }
             }
             else -> {
                 val item = snapshot.catalog.find { it.id == id }
@@ -150,7 +159,14 @@ class Editor : DialogFragment() {
         val builder = MaterialAlertDialogBuilder(ctx)
             .setTitle(if (id != null) R.string.edit_item else if (resource == "entrenamientos")
                 R.string.create_workout else if (resource == "ejercicios") R.string.create_global else R.string.add)
-            .setView(ScrollView(ctx).apply { addView(fields) })
+            .setView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                if (sets != null) addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    attachClock(this@Editor, home.model)
+                })
+                addView(ScrollView(ctx).apply { addView(fields) }, LinearLayout.LayoutParams(-1, -2, 1f))
+            })
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.save_item, null)
         if (id != null && (resource != "ejercicios" || snapshot.role == "admin")) {
@@ -161,14 +177,27 @@ class Editor : DialogFragment() {
             }
         }
         return builder.create().also { dialog ->
+            if (sets != null) lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    home.model.state.collect { current ->
+                        val pending = pendingRevision ?: return@collect
+                        if (!current.loading) {
+                            pendingRevision = null
+                            if (current.saveRevision != pending || current.signedOut) dismiss()
+                        }
+                    }
+                }
+            }
             dialog.setOnShowListener {
                 dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                     try {
                         if (home.model.state.value.loading) return@setOnClickListener
-                        home.model.write(resource, id, payload())
-                        dismiss()
+                        val data = payload()
+                        if (sets != null) pendingRevision = home.model.state.value.saveRevision
+                        home.model.write(resource, id, data)
+                        if (sets == null) dismiss()
                     } catch (_: Exception) {
-                        Toast.makeText(ctx, R.string.invalid_input, Toast.LENGTH_LONG).show()
+                        Toast.makeText(ctx, if (sets == null) R.string.invalid_input else R.string.invalid_set, Toast.LENGTH_LONG).show()
                     }
                 }
             }

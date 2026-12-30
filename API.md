@@ -45,3 +45,15 @@ adb shell am instrument -w -e isolated yes com.example.fittrackmobile.debug.test
 La suite local solo se habilita en la URL de prueba exacta y con la bandera isolated. Crea registros reales en esa base desechable. Verificar From Android desde la cuenta api del frontend local con VITE_API_URL apuntando a http://127.0.0.1:18991/api/. El APK release se compila sin firmar y no se instala.
 
 Para la prueba cruzada, marcar Remo en la web con la cuenta api antes de instrumentar, añadir -e web yes además de -e isolated yes y comprobar después que Caminar figura como favorito y Remo ya no. La prueba crea Android UI, busca Caminar, recrea la actividad, registra 2,5 km y edita a 3,5 km.
+
+## Series y descanso en Android
+
+Desde Entrenamientos, añade un ejercicio del catálogo o toca un registro. Cada fila permite indicar cantidad (repeticiones enteras, minutos o km), peso en kg y descanso en segundos. Un descanso vacío equivale a null. Añadir copia los valores de la última serie. Debe quedar una como mínimo. Pulsa Descansar en una serie con segundos positivos para iniciar o sustituir la cuenta atrás. El reloj se puede pausar, reanudar y finalizar en el editor o en Entrenamientos. Utiliza elapsedRealtime, conserva el estado en el ViewModel y actualiza el aviso visual al volver a la pantalla. No emite notificaciones de sistema ni sobrevive al cierre del proceso.
+
+La lectura usa detalle_series en orden de numero. Ausente o vacío, se repite el resumen antiguo. Antes de guardar se consulta OPTIONS registros/ con autenticación. La API nueva debe anunciar actions.POST.detalle_series como campo escribible. POST incluye entrenamiento, ejercicio y detalle_series con cantidad, peso y descanso. PATCH envía únicamente detalle_series. La respuesta debe confirmar la lista completa. Si la API solo anuncia campos antiguos se guardan únicamente series iguales mediante el formato de resumen. Si el servidor no confirma una escritura, actualizar los datos antes de repetirla para evitar duplicados.
+
+Prueba aislada con MockWebServer y Robolectric sin credenciales ni datos de producción:
+
+```sh
+./gradlew -PFITTRACK_DEBUG_URL=http://10.0.2.2:18991/api/ :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+```

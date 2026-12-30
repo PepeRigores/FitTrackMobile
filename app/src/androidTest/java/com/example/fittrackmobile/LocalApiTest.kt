@@ -155,7 +155,6 @@ class LocalApiTest {
             await { editor(it)?.isShowing == true }
             activity.onActivity {
                 val form = editor(it)!!
-                assertEquals("1", form.findViewById<EditText>(102)!!.text.toString())
                 form.findViewById<EditText>(104)!!.setText("2.5")
                 form.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
             }

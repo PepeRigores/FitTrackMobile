@@ -5,6 +5,8 @@ import kotlinx.coroutines.CancellationException
 
 fun Exception.messageId(): Int {
     if (this is CancellationException) throw this
+    if (this is UnsupportedSets) return R.string.sets_unsupported
+    if (this is UnconfirmedSets) return R.string.sets_unconfirmed
     if (this !is ApiError) return R.string.network_failed
     return when (status) {
         400 -> R.string.invalid_fields

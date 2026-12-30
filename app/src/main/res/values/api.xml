@@ -57,4 +57,18 @@
     <item type="id" name="picker_search"/>
     <item type="id" name="picker_favorites"/>
     <string name="google_not_completed">No se completó el acceso con Google. Puedes volver a intentarlo o entrar con tu correo y contraseña.</string>
+    <string name="copy_set">+ Añadir serie copiando la anterior</string>
+    <string name="set_number">Serie %1$d</string>
+    <string name="remove_set">Eliminar serie %1$d</string>
+    <string name="set_field">Serie %1$d · %2$s</string>
+    <string name="start_rest">Descansar</string>
+    <string name="rest_positive">Indica los segundos de descanso.</string>
+    <string name="pause_rest">Pausar</string>
+    <string name="resume_rest">Reanudar</string>
+    <string name="stop_rest">Finalizar</string>
+    <string name="rest_done">¡Descanso terminado!</string>
+    <string name="rest_left">Descanso · %1$02d:%2$02d</string>
+    <string name="invalid_set">Revisa cantidad, peso y segundos de cada serie.</string>
+    <string name="sets_unsupported">El servidor solo admite series iguales. No se guardó el cambio.</string>
+    <string name="sets_unconfirmed">No se han confirmado las series. Actualiza antes de volver a guardar.</string>
 </resources>

@@ -44,6 +44,7 @@ class RutinasFragment : Fragment(R.layout.fragment_rutinas) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentRutinasBinding.bind(view)
         val home = home()
+        binding.restClock.attachClock(viewLifecycleOwner, home.model)
         binding.createWorkout.setOnClickListener { home.edit("entrenamientos") }
         binding.status.setOnClickListener { home.model.refresh() }
         observeData { state ->
@@ -64,10 +65,14 @@ class RutinasFragment : Fragment(R.layout.fragment_rutinas) {
                 card.addRecord.isEnabled = !state.loading && state.snapshot?.catalog?.isNotEmpty() == true
                 card.addRecord.setOnClickListener { home.chooseExercise(session.id) }
                 session.records.forEach { row ->
-                    val values = mutableListOf("${row.sets} × ${row.amount} ${requireContext().catalogLabel(row.unit)}", "${row.weight} kg")
-                    row.rest?.let { values.add("$it s") }
+                    val unit = requireContext().catalogLabel(row.unit)
+                    val lines = row.details.mapIndexed { index, set ->
+                        val values = listOfNotNull(set.amount.display() + " " + unit, set.weight.display() + " kg",
+                            set.rest?.let { "$it s" })
+                        getString(R.string.set_number, index + 1) + " · " + values.joinToString(" · ")
+                    }
                     card.records.addView(TextView(requireContext()).apply {
-                        text = listOf(row.name, values.joinToString(" · ")).joinToString("\n")
+                        text = (listOf(row.name) + lines).joinToString("\n")
                         setTextColor(context.getColor(R.color.text_light_secondary))
                         val padding = (resources.displayMetrics.density * 12).toInt()
                         setPadding(0, padding, 0, padding)

@@ -21,6 +21,7 @@ data class ListState(
     val favorites: Set<Int> = emptySet(),
     val favoritesTab: Boolean = false,
     val snapshot: Snapshot? = null,
+    val saveRevision: Long = 0,
     val saved: Boolean = false,
     val loading: Boolean = false,
     val error: Int? = null,
@@ -38,6 +39,7 @@ data class ListState(
 }
 
 class ListViewModel : ViewModel() {
+    val restClock = MutableStateFlow<RestClock?>(null)
     private val mutableState = MutableStateFlow(ListState())
     val state = mutableState.asStateFlow()
     fun search(query: String) = mutableState.update { it.copy(query = query) }
@@ -64,13 +66,21 @@ class ListViewModel : ViewModel() {
                 action?.invoke()
                 written = action != null
                 val data = FitApp.api.snapshot()
-                mutableState.update { it.copy(snapshot = data, favorites = data.favorites, loading = false, saved = written) }
+                mutableState.update {
+                    it.copy(snapshot = data, favorites = data.favorites, loading = false, saved = written,
+                        saveRevision = if (written) it.saveRevision + 1 else it.saveRevision)
+                }
             } catch (e: Exception) {
                 if (e is ApiError && e.status == 401) {
                     logout(R.string.expired)
                 } else {
                     val message = if (written) R.string.sync_failed else e.messageId()
-                    mutableState.update { it.copy(loading = false, error = message) }
+                    mutableState.update {
+                        // A confirmed write followed by a failed refresh must not be submitted twice.
+                        it.copy(loading = false, error = message,
+                            saveRevision = if (written || e is com.example.fittrackmobile.data.UnconfirmedSets)
+                                it.saveRevision + 1 else it.saveRevision)
+                    }
                 }
             }
         }

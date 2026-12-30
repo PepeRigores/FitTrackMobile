@@ -84,4 +84,42 @@ class FitApiTest {
         assertEquals("PATCH", server.takeRequest().method)
         assertTrue(api.hasSession())
     }
+    private val mixed = listOf(ExerciseSet(10.0, 25.0, 40), ExerciseSet(7.0, 30.0, null))
+    private val metadata = """{"actions":{"POST":{"detalle_series":{}}}}"""
+
+    @Test fun oldServerNeverReceivesLossyWrite() = runBlocking {
+        store.save("fixture")
+        reply(200, """{"access":"fixture"}""")
+        reply(200, """{"actions":{"POST":{"series":{}}}}""")
+        val failed = runCatching { api.write("registros", 7, setPayload(mixed, "reps", 1, 2, true)) }
+        assertTrue(failed.exceptionOrNull() is UnsupportedSets)
+        assertEquals(2, server.requestCount)
+        server.takeRequest()
+        assertEquals("OPTIONS", server.takeRequest().method)
+    }
+
+    @Test fun postAndPatchConfirmAllSets() = runBlocking {
+        store.save("fixture")
+        reply(200, """{"access":"fixture"}""")
+        for (id in listOf(null, 7)) {
+            val payload = setPayload(mixed, "reps", 1, 2, id != null)
+            reply(200, metadata)
+            reply(if (id == null) 201 else 200, payload.toString())
+            api.write("registros", id, payload)
+            if (id == null) server.takeRequest()
+            assertEquals("OPTIONS", server.takeRequest().method)
+            val write = server.takeRequest()
+            assertEquals(if (id == null) "POST" else "PATCH", write.method)
+            assertEquals(mixed, readSets(JSONObject(write.body.readUtf8())))
+        }
+    }
+
+    @Test fun ignoredDetailsAreNotReportedAsSaved() = runBlocking {
+        store.save("fixture")
+        reply(200, """{"access":"fixture"}""")
+        reply(200, metadata)
+        reply(201, mixed.first().json().put("series", 2).toString())
+        val result = runCatching { api.write("registros", null, setPayload(mixed, "reps", 1, 2, false)) }
+        assertTrue(result.exceptionOrNull() is UnconfirmedSets)
+    }
 }

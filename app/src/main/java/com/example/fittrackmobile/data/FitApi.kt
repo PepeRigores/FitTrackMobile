@@ -23,7 +23,9 @@ interface SessionStore {
 class ApiError(val status: Int, val verification: Boolean = false) : IOException()
 
 data class Record(val id: Int, val exercise: Int, val name: String, val unit: String,
-                  val sets: Int, val amount: Double, val weight: Double, val rest: Int?)
+                  val details: List<ExerciseSet>) {
+    val amount get() = details.first().amount
+}
 data class Workout(val id: Int, val date: String, val place: String, val notes: String,
                    val records: List<Record>)
 data class Progress(val workouts: Int, val records: Int, val days: List<Pair<String,Int>>,
@@ -107,7 +109,21 @@ class FitApi(private val base: String, private val store: SessionStore) {
         require(resource in setOf("ejercicios", "registros", "entrenamientos"))
         require(id != null || data != null)
         val path = if (id == null) "$resource/" else "$resource/$id/"
-        authenticated(path, data, if (id == null) "POST" else if (data == null) "DELETE" else "PATCH")
+        val method = if (id == null) "POST" else if (data == null) "DELETE" else "PATCH"
+        if (resource == "registros" && data != null && data.has("detalle_series")) {
+            // DRF advertises writable fields on the collection, even for an empty account.
+            val metadata = authenticated("registros/", method = "OPTIONS")
+            val fields = JSONObject(metadata).getJSONObject("actions").getJSONObject("POST")
+            val supports = fields.optJSONObject("detalle_series")?.optBoolean("read_only", false) == false
+            val body = compatiblePayload(data, supports)
+            val reply = authenticated(path, body, method)
+            val confirmed = runCatching {
+                val record = JSONObject(reply)
+                (!supports || record.optJSONArray("detalle_series")?.length() == readSets(data).size) &&
+                    readSets(record) == readSets(data)
+            }.getOrDefault(false)
+            if (!confirmed) throw UnconfirmedSets()
+        } else authenticated(path, data, method)
         Unit
     }
 
@@ -127,8 +143,7 @@ class FitApi(private val base: String, private val store: SessionStore) {
                 if (w.isNull("notas")) "" else w.getString("notas"),
                 w.getJSONArray("registros").rows {
                     Record(it.getInt("id"), it.getInt("ejercicio"), it.getString("ejercicio_nombre"),
-                        it.getString("ejercicio_unidad"), it.getInt("series"), it.getDouble("cantidad"),
-                        it.getDouble("peso"), if (it.isNull("descanso")) null else it.getInt("descanso"))
+                        it.getString("ejercicio_unidad"), readSets(it))
                 })
         }
         val stats = JSONObject(authenticated("estadisticas/"))
